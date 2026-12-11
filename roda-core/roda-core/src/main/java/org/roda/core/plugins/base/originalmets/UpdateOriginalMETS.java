@@ -2014,6 +2014,11 @@ public class UpdateOriginalMETS {
 			java.io.File file = null;
 			boolean isRoot = true;
 			
+			if (!isMETSExists(modelService, modelService.retrieveAIP(descriptiveMetadata.getAipId()))) {
+				LOG.debug("Then added metadata description {} to the AIP {} - METS don't exists yet.", descriptiveMetadata.getId(), descriptiveMetadata.getAipId());
+				return;
+			}
+			
 			if (descriptiveMetadata.getRepresentationId() == null) {
 	            metsPath = OriginalMETSUtils.metsPath(
 	                modelService,
@@ -2105,8 +2110,7 @@ public class UpdateOriginalMETS {
 				| SAXException e) {
 			
 			LOG.error("Then added metadata description {} to the AIP {} - Error: ", descriptiveMetadata.getId(), descriptiveMetadata.getAipId(), e);
-		}
-		
+		} 
 	}
 	
 	public static void removeDescriptiveMetadataFromMETS(DescriptiveMetadata descriptiveMetadata, ModelService modelService) {
